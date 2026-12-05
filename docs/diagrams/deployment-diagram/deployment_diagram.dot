@@ -1,0 +1,28 @@
+digraph G { rankdir=TB; fontname="Helvetica"; compound=true; nodesep=0.5; ranksep=0.6; splines=true;
+ label="Deployment Diagram - online-shop (console application, single JVM process)"; labelloc=t; fontsize=15;
+ node [fontname="Helvetica", fontsize=10, shape=box, style=filled, fillcolor="white"]; edge [fontname="Helvetica", fontsize=9];
+
+ subgraph cluster_dev { label="«device»\nDeveloper / Build Workstation"; style="filled"; fillcolor="#F5F5F5"; fontsize=11;
+   subgraph cluster_mvn { label="«execution environment»\nApache Maven (JDK 17, maven.compiler.release=17)"; style=filled; fillcolor="#E3F1FD";
+     pom [label="«artifact»\npom.xml\n(junit-jupiter 5.10.2 [test],\nsurefire 3.2.5, enableAssertions)", shape=note, fillcolor="#FFFBE6"];
+     src [label="«artifact»\nsrc/main/java\n(org.example.{model, service, cli}, Main.java)", shape=note, fillcolor="#FFFBE6"];
+   }
+ }
+ jar [label="«artifact»\ntarget/classes  /  online-shop-1.0-SNAPSHOT.jar\n(compiled .class files)", shape=note, fillcolor="#FFFBE6"];
+
+ subgraph cluster_ws { label="«device»\nUser Workstation (any OS: Windows / macOS / Linux)"; style=filled; fillcolor="#F5F5F5"; fontsize=11;
+   subgraph cluster_jvm { label="«execution environment»\nJava Runtime (JVM 17+) - single process, main class org.example.Main"; style=filled; fillcolor="#E3F1FD";
+     cm [label="«component»\nMain (composition root)", shape=component, fillcolor="#EEEEEE"];
+     cc [label="«component»\nCLI", shape=component, fillcolor="#FFFBE6"];
+     cs [label="«component»\nServices", shape=component, fillcolor="#FFFBE6"];
+     cr [label="«component»\nIn-Memory Repositories", shape=component, fillcolor="#F7E8FA"];
+     cd [label="«component»\nDomain Model", shape=component, fillcolor="#F1FAE8"];
+     heap [label="«runtime state»\nJVM Heap\n(users, products, categories, carts, reset tokens\n- volatile, lost when the process ends)", shape=cylinder, fillcolor="#F7E8FA"];
+     cm -> cc [style=dashed]; cc -> cs [style=dashed]; cs -> cr [style=dashed]; cs -> cd [style=dashed]; cr -> heap [style=dashed, label="«store»"];
+   }
+   term [label="«device»\nConsole / Terminal\n(System.in : Scanner, System.out : PrintStream)", shape=box3d, fillcolor="#FFF3E0"];
+ }
+ src -> jar [label="mvn compile / package"]; pom -> jar [style=dashed];
+ jar -> cm [label="«deploy»\njava -cp target/classes org.example.Main", lhead=cluster_jvm];
+ cc -> term [dir=both, label="text I/O\n(stdin / stdout)", constraint=false];
+}

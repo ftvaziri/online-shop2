@@ -1,0 +1,36 @@
+digraph G { rankdir=TB; fontname="Helvetica"; nodesep=0.5; ranksep=0.45; splines=true;
+ label="Activity Diagram 1/4 - Application lifecycle (Main + ConsoleApp.run)"; labelloc=t; fontsize=16; node [fontname="Helvetica", fontsize=10]; edge [fontname="Helvetica", fontsize=9];
+ s1 [shape=circle, style=filled, fillcolor=black, label="", width=0.25];
+a2 [shape=box, style="rounded,filled", fillcolor="#E3F1FD", label="Main: create repositories, services,\ncommands and ConsoleIO (wiring)"];
+a3 [shape=box, style="rounded,filled", fillcolor="#FFFBE6", label="Main.seed(): register admin, save categories,\nproducts and reviews"];
+m4 [shape=diamond, style=filled, fillcolor="white", label="", width=0.25, height=0.25];
+a5 [shape=box, style="rounded,filled", fillcolor="#E3F1FD", label="ConsoleApp.printMenu():\nshow title, logged-in user and menu items"];
+a6 [shape=box, style="rounded,filled", fillcolor="#E3F1FD", label="io.ask(\"> \") : read choice"];
+d7 [shape=diamond, style=filled, fillcolor="white", label="choice == null\nor \"0\" ?", fontsize=9];
+f8 [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.22];
+d9 [shape=diamond, style=filled, fillcolor="white", label="command found\nfor choice?", fontsize=9];
+a10 [shape=box, style="rounded,filled", fillcolor="#FDE7E7", label="print \"Unknown option.\""];
+a11 [shape=box, style="rounded,filled", fillcolor="#E3F1FD", label="command.execute()\n(ConsoleCommand polymorphic call)"];
+d12 [shape=diamond, style=filled, fillcolor="white", label="exception thrown?\n(ServiceException,\nIllegalArgumentException,\nIndexOutOfBounds)", fontsize=9];
+a13 [shape=box, style="rounded,filled", fillcolor="#FDE7E7", label="print \"Error: <message>\""];
+ s1 -> a2 [label=""];
+a2 -> a3 [label=""];
+a3 -> m4 [label=""];
+m4 -> a5 [label=""];
+a5 -> a6 [label=""];
+a6 -> d7 [label=""];
+d7 -> f8 [label="[yes] exit"];
+d7 -> d9 [label="[no]"];
+d9 -> a10 [label="[no]"];
+d9 -> a11 [label="[yes]"];
+a11 -> d12 [label=""];
+d12 -> a13 [label="[yes]"];
+d12 -> m4 [label="[no]", constraint=false];
+a10 -> m4 [label="", constraint=false];
+a13 -> m4 [label="", constraint=false];
+ subgraph cluster_leg { label="Legend"; fontsize=10; style=dashed; 
+ l1 [shape=box, style="rounded,filled", fillcolor="#E3F1FD", label="CLI layer", fontsize=9];
+ l2 [shape=box, style="rounded,filled", fillcolor="#FFFBE6", label="Service layer", fontsize=9];
+ l3 [shape=box, style="rounded,filled", fillcolor="#F1FAE8", label="Model / Repository", fontsize=9];
+ l4 [shape=box, style="rounded,filled", fillcolor="#FDE7E7", label="Error handling", fontsize=9]; l1->l2->l3->l4 [style=invis]; }
+}

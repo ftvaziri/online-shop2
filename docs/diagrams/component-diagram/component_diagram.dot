@@ -1,0 +1,30 @@
+digraph G { rankdir=TB; fontname="Helvetica"; nodesep=0.9; ranksep=1.0; splines=true;
+ label="Component Diagram - online-shop\n(dashed arrow = required interface of the source, provided by the target component)"; labelloc=t; fontsize=15;
+ node [fontname="Helvetica"]; edge [fontname="Helvetica"];
+ Main [shape=component, style=filled, fillcolor="#EEEEEE", label="«component»\nMain (composition root)\norg.example.Main", fontsize=10, margin="0.25,0.15"];
+CLI [shape=component, style=filled, fillcolor="#E3F1FD", label="«component»\nCLI\norg.example.cli\n(ConsoleApp, ConsoleIO, ConsoleCommand impls,\nProductPrinter)", fontsize=10, margin="0.25,0.15"];
+Account [shape=component, style=filled, fillcolor="#FFFBE6", label="«component»\nAccount Services\n(AuthService, RegistrationService,\nPasswordResetService, ProfileService,\nAddressService)", fontsize=10, margin="0.25,0.15"];
+Catalog [shape=component, style=filled, fillcolor="#FFFBE6", label="«component»\nCatalog & Search\n(CatalogService, ProductSearchEngine,\nProductFilter implementations)", fontsize=10, margin="0.25,0.15"];
+Cart [shape=component, style=filled, fillcolor="#FFFBE6", label="«component»\nCart Service\n(CartService)", fontsize=10, margin="0.25,0.15"];
+Security [shape=component, style=filled, fillcolor="#FFFBE6", label="«component»\nSecurity\n(Sha256PasswordHasher,\nDefaultPasswordPolicy)", fontsize=10, margin="0.25,0.15"];
+Persist [shape=component, style=filled, fillcolor="#F7E8FA", label="«component»\nIn-Memory Persistence\n(InMemoryUser/Product/Category/CartRepository,\nInMemoryResetTokenStore)", fontsize=10, margin="0.25,0.15"];
+Model [shape=component, style=filled, fillcolor="#F1FAE8", label="«component»\nDomain Model\norg.example.model\n(User, Product, Cart, ShoppingCart, Category,\nProductQuery, value objects)", fontsize=10, margin="0.25,0.15"];
+ Main -> CLI [style=dashed, arrowhead=vee, label="«create & inject»\nConsoleApp + 10 commands", fontsize=9];
+CLI -> Account [style=dashed, arrowhead=vee, label="Authenticator, CurrentUserProvider,\nRegistrationService, PasswordResetService,\nProfileService, AddressService", fontsize=9];
+CLI -> Catalog [style=dashed, arrowhead=vee, label="ProductLookup, ProductSearch,\nCategoryBrowser", fontsize=9];
+CLI -> Cart [style=dashed, arrowhead=vee, label="CartOperations", fontsize=9];
+Cart -> Account [style=dashed, arrowhead=vee, label="CurrentUserProvider", fontsize=9];
+Cart -> Catalog [style=dashed, arrowhead=vee, label="ProductLookup", fontsize=9];
+Cart -> Persist [style=dashed, arrowhead=vee, label="CartRepository", fontsize=9];
+Account -> Persist [style=dashed, arrowhead=vee, label="UserRepository,\nResetTokenStore", fontsize=9];
+Account -> Security [style=dashed, arrowhead=vee, label="PasswordHasher,\nPasswordPolicy", fontsize=9];
+Catalog -> Persist [style=dashed, arrowhead=vee, label="ProductRepository,\nCategoryRepository", fontsize=9];
+CLI -> Model [style=dashed, arrowhead=vee, color="#2E7D32", constraint=false];
+Account -> Model [style=dashed, arrowhead=vee, color="#2E7D32", constraint=false];
+Catalog -> Model [style=dashed, arrowhead=vee, color="#2E7D32", constraint=false];
+Cart -> Model [style=dashed, arrowhead=vee, color="#2E7D32", constraint=false];
+Persist -> Model [style=dashed, arrowhead=vee, color="#2E7D32", constraint=true];
+ note [shape=note, fillcolor="#FFFFE0", style=filled, fontsize=9, label="Main instantiates all concrete classes\nand injects them through interfaces (DIP).\nAll components also use the Domain Model (green)."];
+ {rank=same; Account; Catalog} {rank=same; Persist; Security}
+ Main -> note [style=invis];
+}

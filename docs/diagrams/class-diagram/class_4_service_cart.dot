@@ -1,0 +1,23 @@
+digraph G {
+ rankdir=BT; fontname="Helvetica"; nodesep=0.45; ranksep=0.75; splines=true; 
+ label="Class Diagram 4/5 - package org.example.service (cart)"; labelloc=t; fontsize=18;
+ node [fontname="Helvetica", fontsize=10]; edge [fontname="Helvetica", fontsize=9, labeldistance=1.6];
+ "CartOperations" [shape=none, margin=0, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E3F1FD"><TR><TD><FONT POINT-SIZE="9">«interface»</FONT><BR/><B>CartOperations</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ addToCart(ProductId, Quantity)<BR ALIGN="LEFT"/>+ viewCart(): List&lt;CartLine&gt;<BR ALIGN="LEFT"/>+ subtotal(): BigDecimal<BR ALIGN="LEFT"/>+ changeQuantity(ProductId, Quantity)<BR ALIGN="LEFT"/>+ removeFromCart(ProductId)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"CartService" [shape=none, margin=0, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFBE6"><TR><TD><B>CartService</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- session: CurrentUserProvider<BR ALIGN="LEFT"/>- catalog: ProductLookup<BR ALIGN="LEFT"/>- carts: CartRepository<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ addToCart(ProductId, Quantity)<BR ALIGN="LEFT"/>+ viewCart(): List&lt;CartLine&gt;<BR ALIGN="LEFT"/>+ subtotal(): BigDecimal<BR ALIGN="LEFT"/>+ changeQuantity(ProductId, Quantity)<BR ALIGN="LEFT"/>+ removeFromCart(ProductId)<BR ALIGN="LEFT"/>- requireStock(Product, int)<BR ALIGN="LEFT"/>- cartOfCurrentUser(): Cart<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"CartRepository" [shape=none, margin=0, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E3F1FD"><TR><TD><FONT POINT-SIZE="9">«interface»</FONT><BR/><B>CartRepository</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ findOrCreate(UserId): Cart<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"InMemoryCartRepository" [shape=none, margin=0, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFBE6"><TR><TD><B>InMemoryCartRepository</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- carts: Map&lt;UserId, Cart&gt;<BR ALIGN="LEFT"/>- cartFactory: Supplier&lt;Cart&gt;<BR ALIGN="LEFT"/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ findOrCreate(UserId): Cart<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"CurrentUserProvider" [shape=none, margin=0, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E3F1FD"><TR><TD><FONT POINT-SIZE="9">«interface»</FONT><BR/><B>CurrentUserProvider</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ currentUser(): Optional&lt;User&gt;<BR ALIGN="LEFT"/>+ requireLoggedIn(): User<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"ProductLookup" [shape=none, margin=0, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E3F1FD"><TR><TD><FONT POINT-SIZE="9">«interface»</FONT><BR/><B>ProductLookup</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ productDetails(ProductId): Product<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"Cart" [shape=none, margin=0, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E3F1FD"><TR><TD><FONT POINT-SIZE="9">«model»</FONT><BR/><B>Cart</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ addProduct / setQuantity /<BR ALIGN="LEFT"/>   removeProduct / clear<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+"ShoppingCart" [shape=none, margin=0, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFBE6"><TR><TD><FONT POINT-SIZE="9">«model»</FONT><BR/><B>ShoppingCart</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR></TABLE>>];
+"ServiceException" [shape=none, margin=0, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFBE6"><TR><TD><B>ServiceException</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR></TABLE>>];
+ "CartService" -> "CartOperations" [arrowhead=empty, style=dashed];
+"CartService" -> "CurrentUserProvider" [arrowhead=vee];
+"CartService" -> "ProductLookup" [arrowhead=vee];
+"CartService" -> "CartRepository" [arrowhead=vee];
+"CartService" -> "ServiceException" [arrowhead=vee, style=dashed, label="«throws»"];
+"InMemoryCartRepository" -> "CartRepository" [arrowhead=empty, style=dashed];
+"InMemoryCartRepository" -> "Cart" [arrowhead=vee, headlabel="0..*"];
+"CartRepository" -> "Cart" [arrowhead=vee, style=dashed, label="«use»"];
+"ShoppingCart" -> "Cart" [arrowhead=empty, style=dashed];
+}
